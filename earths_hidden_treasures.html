@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Earth's Hidden Treasures</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #1B3A6B;
+  --navy-dk: #0E2040;
+  --amber: #F5A623;
+  --amber-lt: #FDE68A;
+  --teal: #0D9488;
+  --teal-lt: #CCFBF1;
+  --coral: #E8553E;
+  --coral-lt: #FEE2DC;
+  --green: #22863A;
+  --green-lt: #DCFCE7;
+  --blue: #2563EB;
+  --blue-lt: #DBEAFE;
+  --purple: #7C3AED;
+  --purple-lt: #EDE9FE;
+  --sand: #FEF3C7;
+  --gray: #64748B;
+  --off: #F8FAFC;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background: #0a0a0f;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── CHROME ─────────────────────────────────────────────────── */
+.chrome {
+  width: 100%;
+  max-width: 900px;
+  padding: 16px 12px 8px;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 4px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 2px;
+  margin-bottom: 10px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--teal), var(--amber));
+  border-radius: 2px;
+  transition: width 0.4s ease;
+}
+
+.nav-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.nav-btn {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.15);
+  color: #fff;
+  font-family: 'Fredoka One', cursive;
+  font-size: 15px;
+  padding: 8px 22px;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s;
+  user-select: none;
+}
+.nav-btn:hover { background: rgba(255,255,255,0.16); }
+.nav-btn:active { transform: scale(0.96); }
+.nav-btn:disabled { opacity: 0.25; cursor: default; transform: none; }
+
+.slide-counter {
+  font-family: 'Fredoka One', cursive;
+  font-size: 14px;
+  color: rgba(255,255,255,0.45);
+  letter-spacing: 1px;
+}
+
+/* ── SLIDE WRAPPER ───────────────────────────────────────────── */
+.deck {
+  width: 100%;
+  max-width: 900px;
+  padding: 0 12px 24px;
+}
+
+.slide {
+  display: none;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(0,0,0,0.6);
+  animation: slideIn 0.35s cubic-bezier(0.34,1.4,0.64,1) both;
+  min-height: 520px;
+  position: relative;
+}
+.slide.active { display: flex; flex-direction: column; }
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(18px) scale(0.98); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ── SLIDE 1 — TITLE ─────────────────────────────────────────── */
+#s1 {
+  background: var(--navy-dk);
+  padding: 50px 52px 40px;
+  justify-content: space-between;
+}
+#s1 .bg-orb {
+  position: absolute; border-radius: 50%;
+  background: rgba(255,255,255,0.04);
+}
+#s1 .orb1 { width: 340px; height: 340px; top: -80px; right: -60px; }
+#s1 .orb2 { width: 200px; height: 200px; bottom: -40px; left: -40px; }
+
+#s1 .top-stripe {
+  position: absolute; top: 0; left: 0;
+  width: 200px; height: 8px;
+  background: var(--amber);
+  border-radius: 0 0 4px 0;
+}
+#s1 .globe { font-size: 80px; position: absolute; top: 36px; right: 52px; animation: float 4s ease-in-out infinite; }
+@keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+
+#s1 h1 {
+  font-family: 'Fredoka One', cursive;
+  font-size: clamp(42px, 6vw, 64px);
+  color: #fff;
+  line-height: 1.05;
+  position: relative;
+}
+#s1 h1 span { color: var(--amber); display: block; }
+#s1 .sub {
+  font-size: 18px; color: #CADCFC;
+  font-style: italic; margin-top: 10px;
+  position: relative;
+}
+#s1 .pill {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--teal); color: #fff;
+  font-family: 'Fredoka One', cursive; font-size: 16px;
+  padding: 10px 22px; border-radius: 40px; margin-top: 24px;
+  position: relative;
+}
+#s1 .topic-row {
+  display: flex; gap: 10px; flex-wrap: wrap;
+  position: relative;
+}
+#s1 .topic-chip {
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.13);
+  color: var(--amber-lt);
+  font-family: 'Fredoka One', cursive; font-size: 14px;
+  padding: 8px 16px; border-radius: 30px;
+  display: flex; align-items: center; gap: 6px;
+}
+
+/* ── SLIDE HEADER BAND ─────────────────────────────────────────── */
+.band {
+  padding: 18px 36px;
+  display: flex; align-items: center; gap: 12px;
+}
+.band h2 {
+  font-family: 'Fredoka One', cursive;
+  font-size: clamp(20px, 3.2vw, 28px);
+  color: #fff;
+  line-height: 1.15;
+}
+.band .band-icon { font-size: 28px; flex-shrink: 0; }
+
+/* ── SLIDE BODY ────────────────────────────────────────────────── */
+.sbody {
+  flex: 1;
+  padding: 24px 36px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ── CARDS ──────────────────────────────────────────────────────── */
+.card-grid {
+  display: grid;
+  gap: 14px;
+}
+.cg-3 { grid-template-columns: repeat(3, 1fr); }
+.cg-2 { grid-template-columns: repeat(2, 1fr); }
+.cg-2x2 { grid-template-columns: repeat(2, 1fr); }
+
+.card {
+  border-radius: 14px;
+  padding: 18px 16px;
+  display: flex; flex-direction: column; gap: 6px;
+  transition: transform 0.2s;
+}
+.card:hover { transform: translateY(-2px); }
+.card .ci { font-size: 36px; margin-bottom: 4px; }
+.card .ct {
+  font-family: 'Fredoka One', cursive;
+  font-size: 15px; line-height: 1.2;
+}
+.card .cd { font-size: 13px; line-height: 1.5; }
+
+/* ── STEP LIST ─────────────────────────────────────────────────── */
+.step-list { display: flex; flex-direction: column; gap: 10px; }
+.step-item {
+  display: flex; align-items: flex-start; gap: 12px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 12px; padding: 14px 16px;
+}
+.step-num {
+  width: 32px; height: 32px; border-radius: 50%;
+  background: var(--navy); color: #fff;
+  font-family: 'Fredoka One', cursive; font-size: 15px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.step-content .st { font-weight: 700; font-size: 14px; color: #fff; }
+.step-content .sd { font-size: 13px; color: rgba(255,255,255,0.65); margin-top: 2px; line-height: 1.4; }
+
+/* ── TWO COL LAYOUT ─────────────────────────────────────────────── */
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  flex: 1;
+}
+.col-head {
+  font-family: 'Fredoka One', cursive;
+  font-size: 16px; color: #fff;
+  margin-bottom: 10px;
+}
+
+/* ── LAYER DIAGRAM ─────────────────────────────────────────────── */
+.layer-stack { display: flex; flex-direction: column; gap: 2px; border-radius: 12px; overflow: hidden; }
+.layer-row {
+  padding: 12px 16px;
+  display: flex; align-items: center; gap: 10px;
+  cursor: pointer;
+  transition: filter 0.15s;
+}
+.layer-row:hover { filter: brightness(1.1); }
+.layer-row .lr-icon { font-size: 20px; flex-shrink: 0; }
+.layer-row .lr-text { font-size: 13px; font-weight: 700; }
+.layer-row .lr-hint { font-size: 11px; opacity: 0.7; }
+
+/* ── KEY WORDS ─────────────────────────────────────────────────── */
+.kw-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.kw-item {
+  border-radius: 10px;
+  padding: 12px 14px 10px 18px;
+  border-left: 4px solid;
+  background: rgba(255,255,255,0.05);
+}
+.kw-word {
+  font-family: 'Fredoka One', cursive;
+  font-size: 15px;
+}
+.kw-def { font-size: 12px; color: rgba(255,255,255,0.6); margin-top: 3px; line-height: 1.4; }
+
+/* ── QUIZ ───────────────────────────────────────────────────────── */
+.quiz-intro {
+  flex: 1; display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 16px; text-align: center;
+  background: var(--teal);
+  padding: 48px 36px;
+}
+.quiz-intro .qi-stars { font-size: 40px; letter-spacing: 10px; }
+.quiz-intro h2 {
+  font-family: 'Fredoka One', cursive;
+  font-size: 56px; color: #fff;
+}
+.quiz-intro .qi-sub { font-size: 18px; color: rgba(255,255,255,0.85); }
+.quiz-intro .qi-box {
+  background: rgba(0,0,0,0.15);
+  border-radius: 14px; padding: 16px 24px;
+  font-size: 14px; color: #fff;
+  line-height: 1.8; text-align: left;
+  max-width: 440px;
+}
+
+.q-wrap {
+  flex: 1; display: flex; flex-direction: column;
+  background: var(--off);
+  padding: 0 0 28px;
+}
+.q-topbar {
+  background: var(--navy);
+  padding: 12px 32px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.q-num { font-family: 'Fredoka One', cursive; font-size: 14px; color: var(--amber-lt); }
+.q-badge {
+  font-family: 'Fredoka One', cursive; font-size: 13px;
+  color: var(--amber-lt);
+  background: rgba(255,255,255,0.1);
+  padding: 4px 12px; border-radius: 20px;
+}
+
+.q-card {
+  background: var(--navy);
+  margin: 20px 28px 8px;
+  border-radius: 14px;
+  padding: 20px 22px;
+}
+.q-card .q-text {
+  font-family: 'Fredoka One', cursive;
+  font-size: clamp(16px, 2.2vw, 19px);
+  color: #fff;
+  line-height: 1.35;
+}
+
+.q-options {
+  display: flex; flex-direction: column; gap: 9px;
+  padding: 4px 28px 0;
+}
+.q-opt {
+  display: flex; align-items: center; gap: 12px;
+  padding: 13px 16px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 14px; font-weight: 600;
+  transition: transform 0.12s, filter 0.12s;
+  border: 2px solid transparent;
+  user-select: none;
+}
+.q-opt:hover:not(.chosen) { transform: translateX(4px); filter: brightness(0.94); }
+.q-opt .q-let {
+  width: 28px; height: 28px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Fredoka One', cursive; font-size: 13px;
+  flex-shrink: 0;
+}
+.q-opt.correct { border-color: #22C55E; }
+.q-opt.wrong   { border-color: #EF4444; opacity: 0.55; }
+
+.q-tip {
+  margin: 12px 28px 0;
+  padding: 10px 14px;
+  background: var(--teal-lt);
+  border-radius: 10px;
+  font-size: 13px; color: #065F46;
+  display: none;
+}
+.q-tip.show { display: block; }
+
+/* well done */
+.win-slide {
+  flex: 1; background: var(--navy-dk);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 12px; text-align: center;
+  padding: 40px 32px;
+}
+.win-slide .win-trophy { font-size: 80px; animation: popIn 0.6s cubic-bezier(0.34,1.6,0.64,1) both; }
+@keyframes popIn { from{transform:scale(0) rotate(-20deg)} to{transform:scale(1) rotate(0)} }
+.win-slide h2 {
+  font-family: 'Fredoka One', cursive;
+  font-size: 52px; color: #fff;
+}
+.win-slide h2 span { color: var(--amber); display: block; }
+.win-slide .win-msg { font-size: 15px; color: #CADCFC; max-width: 440px; line-height: 1.6; }
+.win-badges { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 6px; }
+.win-badge {
+  background: var(--teal);
+  color: #fff; font-family: 'Fredoka One', cursive; font-size: 14px;
+  padding: 8px 18px; border-radius: 30px;
+}
+
+/* ── UTILITY ────────────────────────────────────────────────────── */
+.intro-box {
+  border-radius: 12px; padding: 14px 16px;
+  font-size: 14px; line-height: 1.6;
+}
+.warn-box {
+  border-radius: 12px; padding: 12px 16px;
+  font-size: 13px; line-height: 1.6;
+  background: var(--coral-lt); color: #7F1D1D;
+  font-weight: 600;
+}
+.label {
+  font-family: 'Fredoka One', cursive;
+  font-size: 15px; margin-bottom: 8px;
+}
+
+/* ── DOTS NAV ───────────────────────────────────────────────────── */
+.dot-row {
+  display: flex; align-items: center; justify-content: center;
+  gap: 5px; padding: 8px 0 4px;
+}
+.dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: rgba(255,255,255,0.2);
+  cursor: pointer; transition: background 0.2s, transform 0.2s;
+}
+.dot.on { background: var(--amber); transform: scale(1.3); }
+.dot.quiz-dot { background: rgba(13,148,136,0.4); }
+.dot.quiz-dot.on { background: var(--teal); }
+
+@media (max-width: 600px) {
+  .sbody { padding: 16px 18px 20px; }
+  .band { padding: 14px 18px; }
+  .cg-3 { grid-template-columns: 1fr; }
+  .cg-2, .cg-2x2, .two-col, .kw-grid { grid-template-columns: 1fr; }
+  #s1 { padding: 36px 24px 28px; }
+  #s1 .globe { font-size: 52px; top: 20px; right: 20px; }
+  .q-card { margin: 14px 14px 6px; }
+  .q-options { padding: 4px 14px 0; }
+  .q-tip { margin: 8px 14px 0; }
+  .q-topbar { padding: 10px 18px; }
+}
+</style>
+</head>
+<body>
+
+<div class="chrome">
+  <div class="progress-bar"><div class="progress-fill" id="prog"></div></div>
+  <div class="nav-row">
+    <button class="nav-btn" id="prevBtn" onclick="move(-1)" disabled>← Back</button>
+    <span class="slide-counter" id="ctr">1 / 21</span>
+    <button class="nav-btn" id="nextBtn" onclick="move(1)">Next →</button>
+  </div>
+</div>
+
+<div class="deck" id="deck">
+
+<!-- ══ SLIDE 1 — TITLE ══════════════════════════════════════════ -->
+<div class="slide active" id="s1">
+  <div class="bg-orb orb1"></div>
+  <div class="bg-orb orb2"></div>
+  <div class="top-stripe"></div>
+  <div class="globe">🌍</div>
+  <h1>Earth's Hidden<span>Treasures!</span></h1>
+  <p class="sub">Rocks, Resources &amp; Fossils</p>
+  <div class="pill">🔎 A science adventure for young explorers!</div>
+  <div class="topic-row" style="margin-top:32px">
+    <div class="topic-chip">🪨 Rocks</div>
+    <div class="topic-chip">⛏️ Metals</div>
+    <div class="topic-chip">🛢️ Oil &amp; Gas</div>
+    <div class="topic-chip">🦕 Fossils</div>
+  </div>
+</div>
+
+<!-- ══ SLIDE 2 — TREASURE CHEST ════════════════════════════════ -->
+<div class="slide" id="s2" style="background:var(--off)">
+  <div class="band" style="background:var(--navy)">
+    <span class="band-icon">🏺</span>
+    <h2>Our planet is a giant treasure chest!</h2>
+  </div>
+  <div class="sbody">
+    <div class="intro-box" style="background:var(--sand);color:#78350F">
+      Look around you. Everything you see — chairs, phones, plastic toys, metal bikes — started as something <strong>HIDDEN</strong> inside the Earth!
+    </div>
+    <div class="card-grid cg-3">
+      <div class="card" style="background:var(--blue-lt)">
+        <div class="ci">🛢️</div>
+        <div class="ct" style="color:var(--navy)">Oil &amp; Gas</div>
+        <div class="cd" style="color:var(--gray)">Makes petrol, plastic and electricity</div>
+      </div>
+      <div class="card" style="background:var(--teal-lt)">
+        <div class="ci">⛏️</div>
+        <div class="ct" style="color:#065F46">Metal Ores</div>
+        <div class="cd" style="color:var(--gray)">Makes nails, cans, gold and wires</div>
+      </div>
+      <div class="card" style="background:var(--purple-lt)">
+        <div class="ci">🦕</div>
+        <div class="ct" style="color:var(--purple)">Fossils</div>
+        <div class="cd" style="color:var(--gray)">Records of animals from millions of years ago</div>
+      </div>
+    </div>
+    <div class="intro-box" style="background:var(--navy);color:var(--amber-lt);font-size:13px;font-style:italic">
+      🔑 Key word: <strong>Natural resource</strong> = a useful material found in nature
+    </div>
+  </div>
+</div>
+
+<!-- ══ SLIDE 3 — INSIDE THE EARTH ══════════════════════════════ -->
+<div class="slide" id="s3" style="background:var(--off)">
+  <div class="band" style="background:var(--teal)">
+    <span class="band-icon">🌏</span>
+    <h2>What is hiding underground?</h2>
+  </div>
+  <div class="sbody" style="flex-direction:row;gap:20px;padding-top:18px">
+    <div style="flex:1;min-width:0">
+      <div class="label" style="color:var(--navy)">Tap each layer!</div>
+      <div class="layer-stack" id="layer-stack">
+        <div class="layer-row" style="background:#87CEEB" onclick="showLayer(0)">
+          <span class="lr-icon">☀️</span>
+          <div><div class="lr-text" style="color:#0C447C">Sky — where we live</div></div>
+        </div>
+        <div class="layer-row" style="background:#C8A96E" onclick="showLayer(1)">
+          <span class="lr-icon">🌱</span>
+          <div><div class="lr-text" style="color:#3D1F00">Soil &amp; sediment</div><div class="lr-hint" style="color:#6B3A0A">Tap to explore →</div></div>
+        </div>
+        <div class="layer-row" style="background:#9E6F3A" onclick="showLayer(2)">
+          <span class="lr-icon">⛏️</span>
+          <div><div class="lr-text" style="color:#FDE68A">Rock &amp; metal ores</div><div class="lr-hint" style="color:#FAC775">Tap to explore →</div></div>
+        </div>
+        <div class="layer-row" style="background:#5C3A1E" onclick="showLayer(3)">
+          <span class="lr-icon">🦴</span>
+          <div><div class="lr-text" style="color:#FDE68A">Sedimentary rock — fossils!</div><div class="lr-hint" style="color:#FAC775">Tap to explore →</div></div>
+        </div>
+        <div class="layer-row" style="background:#2C1A05" onclick="showLayer(4)">
+          <span class="lr-icon">🛢️</span>
+          <div><div class="lr-text" style="color:#EF9F27">Deep rock — oil &amp; gas</div><div class="lr-hint" style="color:#FAC775">Tap to explore →</div></div>
+        </div>
+        <div class="layer-row" style="background:#8B0000" onclick="showLayer(5)">
+          <span class="lr-icon">🔥</span>
+          <div><div class="lr-text" style="color:#F09595">Molten rock (magma)</div><div class="lr-hint" style="color:#F7C1C1">Tap to explore →</div></div>
+        </div>
+      </div>
+    </div>
+    <div style="flex:1;min-width:0" id="layer-info">
+      <div style="background:var(--navy);border-radius:14px;padding:20px;height:100%;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.4);font-size:14px;text-align:center;min-height:200px">
+        👆 Tap a layer on the left to learn more!
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SLIDE 4 — OIL & GAS ══════════════════════════════════════ -->
+<div class="slide" id="s4" style="background:var(--navy-dk)">
+  <div class="band" style="background:rgba(255,255,255,0.06)">
+    <span class="band-icon">🛢️</span>
+    <h2 style="color:var(--amber)">Oil &amp; Gas — Earth's Energy Juice</h2>
+  </div>
+  <div class="sbody">
+    <div class="intro-box" style="background:rgba(255,255,255,0.07);color:#CADCFC">
+      Deep underground, Earth hides oil (a dark liquid) and natural gas (invisible). We drill down to get them — just like using a <strong style="color:var(--amber)">straw in a buried juice box!</strong>
+    </div>
+    <div class="label" style="color:var(--amber-lt)">Oil and gas become:</div>
+    <div class="card-grid" style="grid-template-columns:repeat(3,1fr);gap:10px">
+      <div class="card" style="background:rgba(255,255,255,0.07)">
+        <div class="ci">⛽</div>
+        <div class="ct" style="color:var(--amber-lt)">Petrol</div>
+        <div class="cd" style="color:rgba(255,255,255,0.55)">Cars &amp; motorbikes</div>
+      </div>
+      <div class="card" style="background:rgba(255,255,255,0.07)">
+        <div class="ci">🚌</div>
+        <div class="ct" style="color:var(--amber-lt)">Diesel</div>
+        <div class="cd" style="color:rgba(255,255,255,0.55)">Buses &amp; lorries</div>
+      </div>
+      <div class="card" style="background:rgba(255,255,255,0.07)">
+        <div class="ci">💡</div>
+        <div class="ct" style="color:var(--amber-lt)">Electricity</div>
+        <div class="cd" style="color:rgba(255,255,255,0.55)">Powers our homes</div>
+      </div>
+      <div class="card" style="background:rgba(255,255,255,0.07)">
+        <div class="ci">🧴</div>
+        <div class="ct" style="color:var(--amber-lt)">Plastic</div>
+        <div class="cd" style="color:rgba(255,255,255,0.55)">Bottles &amp; toys</div>
+      </div>
+      <div class="card" style="background:rgba(255,255,255,0.07)">
+        <div class="ci">👕</div>
+        <div class="ct" style="color:var(--amber-lt)">Fabric</div>
+        <div class="cd" style="color:rgba(255,255,255,0.55)">Clothes &amp; bags</div>
+      </div>
+      <div class="card" style="background:rgba(255,255,255,0.07)">
+        <div class="ci">🏎️</div>
+        <div class="ct" style="color:var(--amber-lt)">Rubber</div>
+        <div class="cd" style="color:rgba(255,255,255,0.55)">Tyres &amp; balls</div>
+      </div>
+    </div>
+    <div class="warn-box">⚠️ Oil and gas are <strong>FINITE</strong> — they take millions of years to form. We need solar ☀️ and wind 🌬️ energy instead!</div>
+  </div>
+</div>
+
+<!-- ══ SLIDE 5 — METALS ══════════════════════════════════════════ -->
+<div class="slide" id="s5" style="background:var(--off)">
+  <div class="band" style="background:var(--teal)">
+    <span class="band-icon">⛏️</span>
+    <h2>Metals — Earth's Hidden Building Blocks</h2>
+  </div>
+  <div class="sbody">
+    <div class="two-col">
+      <div>
+        <div class="col-head" style="color:var(--navy)">How we get metal:</div>
+        <div class="step-list">
+          <div class="step-item" style="background:var(--off);border:1px solid #e2e8f0">
+            <div class="step-num" style="background:var(--gray);color:#fff">1</div>
+            <div class="step-content">
+              <div class="st" style="color:var(--navy)">🪨 Find the ore</div>
+              <div class="sd" style="color:var(--gray)">Boring grey rocks with metal hiding inside!</div>
+            </div>
+          </div>
+          <div class="step-item" style="background:var(--blue-lt);border:1px solid #BFDBFE">
+            <div class="step-num" style="background:var(--blue)">2</div>
+            <div class="step-content">
+              <div class="st" style="color:var(--navy)">🚛 Mine &amp; transport</div>
+              <div class="sd" style="color:var(--gray)">Huge trucks carry the rocks to a smelter.</div>
+            </div>
+          </div>
+          <div class="step-item" style="background:var(--coral-lt);border:1px solid #FECACA">
+            <div class="step-num" style="background:var(--coral)">3</div>
+            <div class="step-content">
+              <div class="st" style="color:#7F1D1D">🔥 Smelt the ore</div>
+              <div class="sd" style="color:var(--gray)">Extreme heat melts the metal out of the rock!</div>
+            </div>
+          </div>
+          <div class="step-item" style="background:var(--green-lt);border:1px solid #BBF7D0">
+            <div class="step-num" style="background:var(--green)">4</div>
+            <div class="step-content">
+              <div class="st" style="color:#14532D">💍 Shape into objects!</div>
+              <div class="sd" style="color:var(--gray)">Nails, cans, rings, wires, aircraft!</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="col-head" style="color:var(--navy)">Metals we use every day:</div>
+        <div class="card-grid cg-2x2">
+          <div class="card" style="background:#FEF3C7">
+            <div class="ci">💍</div>
+            <div class="ct" style="color:#92400E">Gold</div>
+            <div class="cd" style="color:var(--gray)">Jewellery &amp; electronics</div>
+          </div>
+          <div class="card" style="background:var(--off);border:1px solid #e2e8f0">
+            <div class="ci">🔩</div>
+            <div class="ct" style="color:var(--navy)">Iron</div>
+            <div class="cd" style="color:var(--gray)">Nails, bridges &amp; tools</div>
+          </div>
+          <div class="card" style="background:var(--blue-lt)">
+            <div class="ci">🥤</div>
+            <div class="ct" style="color:#1E3A8A">Aluminium</div>
+            <div class="cd" style="color:var(--gray)">Cans &amp; aircraft</div>
+          </div>
+          <div class="card" style="background:var(--teal-lt)">
+            <div class="ci">⚡</div>
+            <div class="ct" style="color:#065F46">Copper</div>
+            <div class="cd" style="color:var(--gray)">Electrical wires</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SLIDE 6 — FOSSILS INTRO ═══════════════════════════════════ -->
+<div class="slide" id="s6" style="background:#2D1B00">
+  <div class="band" style="background:rgba(255,255,255,0.06)">
+    <span class="band-icon">🦕</span>
+    <h2 style="color:var(--amber-lt)">Fossils — Nature's Time Capsules</h2>
+  </div>
+  <div class="sbody">
+    <div class="intro-box" style="background:rgba(255,255,255,0.07);color:#FAE8B4">
+      Fossils are the remains or traces of plants and animals that lived <strong>MILLIONS of years ago</strong> — long before humans existed! They are like messages from the ancient past.
+    </div>
+    <div class="card-grid cg-3">
+      <div class="card" style="background:#4A320D">
+        <div class="ci">🦴</div>
+        <div class="ct" style="color:#FAC775">Physical remains</div>
+        <div class="cd" style="color:#D4B896">Bones &amp; shells replaced by minerals and turned to stone.</div>
+      </div>
+      <div class="card" style="background:#2C3E1A">
+        <div class="ci">🐾</div>
+        <div class="ct" style="color:#A8E063">Impression fossils</div>
+        <div class="cd" style="color:#D4B896">Footprints pressed into soft mud that hardened to rock.</div>
+      </div>
+      <div class="card" style="background:#5A3A00">
+        <div class="ci">🦟</div>
+        <div class="ct" style="color:#FDE68A">Resin (amber) fossils</div>
+        <div class="cd" style="color:#D4B896">Insects trapped in sticky tree sap that hardened.</div>
+      </div>
+    </div>
+    <div class="intro-box" style="background:var(--purple);color:#fff;font-size:13px">
+      🔬 Scientists who study <strong>fossils</strong> = <strong>Palaeontologists</strong><br>
+      🪨 Scientists who study <strong>rocks</strong> = <strong>Petrologists</strong>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SLIDE 7 — HOW FOSSILS FORM ═══════════════════════════════ -->
+<div class="slide" id="s7" style="background:var(--off)">
+  <div class="band" style="background:#4A320D">
+    <span class="band-icon">⏳</span>
+    <h2 style="color:var(--amber-lt)">How does a fossil form? 5 steps!</h2>
+  </div>
+  <div class="sbody">
+    <div class="card-grid" style="grid-template-columns:repeat(3,1fr);gap:12px">
+      <div class="card" style="background:var(--green-lt)">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px">
+          <div style="width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;font-family:'Fredoka One',cursive;font-size:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0">1</div>
+          <span style="font-size:11px;font-weight:700;color:#27500A;background:#BBF7D0;padding:2px 8px;border-radius:8px">DIES</span>
+        </div>
+        <div class="ct" style="color:#14532D">Animal dies</div>
+        <div class="cd" style="color:var(--gray)">Falls near water — must be buried FAST before it rots!</div>
+      </div>
+      <div class="card" style="background:var(--blue-lt)">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px">
+          <div style="width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;font-family:'Fredoka One',cursive;font-size:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0">2</div>
+          <span style="font-size:11px;font-weight:700;color:#1E3A8A;background:#BFDBFE;padding:2px 8px;border-radius:8px">BURIED</span>
+        </div>
+        <div class="ct" style="color:#1E3A8A">Buried by mud &amp; sand</div>
+        <div class="cd" style="color:var(--gray)">Sediment covers the remains like a blanket.</div>
+      </div>
+      <div class="card" style="background:#FEF3C7">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px">
+          <div style="width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;font-family:'Fredoka One',cursive;font-size:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0">3</div>
+          <span style="font-size:11px;font-weight:700;color:#78350F;background:#FDE68A;padding:2px 8px;border-radius:8px">PRESSED</span>
+        </div>
+        <div class="ct" style="color:#78350F">Layers build up</div>
+        <div class="cd" style="color:var(--gray)">Millions of years of rock layers press everything flat.</div>
+      </div>
+      <div class="card" style="background:var(--purple-lt)">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px">
+          <div style="width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;font-family:'Fredoka One',cursive;font-size:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0">4</div>
+          <span style="font-size:11px;font-weight:700;color:#4C1D95;background:#DDD6FE;padding:2px 8px;border-radius:8px">STONE</span>
+        </div>
+        <div class="ct" style="color:#4C1D95">Minerals replace bones</div>
+        <div class="cd" style="color:var(--gray)">Water carries minerals that copy the bone shape in stone.</div>
+      </div>
+      <div class="card" style="background:#FCE7F3">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px">
+          <div style="width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;font-family:'Fredoka One',cursive;font-size:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0">5</div>
+          <span style="font-size:11px;font-weight:700;color:#831843;background:#FBCFE8;padding:2px 8px;border-radius:8px">FOUND!</span>
+        </div>
+        <div class="ct" style="color:#831843">Discovery!</div>
+        <div class="cd" style="color:var(--gray)">Erosion reveals the fossil. A palaeontologist finds it!</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SLIDE 8 — WHAT FOSSILS TELL US ═══════════════════════════ -->
+<div class="slide" id="s8" style="background:var(--off)">
+  <div class="band" style="background:var(--purple)">
+    <span class="band-icon">🔬</span>
+    <h2>What do fossils tell scientists?</h2>
+  </div>
+  <div class="sbody">
+    <p style="font-size:15px;color:var(--navy)">Fossils are like a time machine — they answer 3 big questions:</p>
+    <div class="card-grid cg-3">
+      <div class="card" style="background:var(--coral-lt);text-align:center">
+        <div class="ci">🦷</div>
+        <div class="ct" style="color:#7F1D1D">What did they EAT?</div>
+        <div class="cd" style="color:var(--gray)">Sharp teeth = meat eater<br>Flat teeth = plant eater</div>
+      </div>
+      <div class="card" style="background:var(--blue-lt);text-align:center">
+        <div class="ci">🦶</div>
+        <div class="ct" style="color:#1E3A8A">How did they MOVE?</div>
+        <div class="cd" style="color:var(--gray)">Footprint size &amp; spacing shows speed &amp; gait.</div>
+      </div>
+      <div class="card" style="background:var(--green-lt);text-align:center">
+        <div class="ci">🦎</div>
+        <div class="ct" style="color:#14532D">What did they LOOK like?</div>
+        <div class="cd" style="color:var(--gray)">Skin impressions &amp; scales are preserved in rock!</div>
+      </div>
+    </div>
+    <div class="intro-box" style="background:var(--navy);color:var(--amber-lt);font-style:italic;font-size:13px">
+      Scientists can work out how an entire animal lived just from its fossil clues — amazing detective work!
+    </div>
+  </div>
+</div>
+
+<!-- ══ SLIDE 9 — KEY WORDS ═══════════════════════════════════════ -->
+<div class="slide" id="s9" style="background:var(--navy)">
+  <div class="band" style="background:rgba(255,255,255,0.07)">
+    <span class="band-icon">🔤</span>
+    <h2 style="color:var(--amber)">Key Words to Remember</h2>
+  </div>
+  <div class="sbody">
+    <div class="kw-grid">
+      <div class="kw-item" style="border-color:var(--amber)">
+        <div class="kw-word" style="color:var(--amber-lt)">Natural resource</div>
+        <div class="kw-def">A useful material found in nature</div>
+      </div>
+      <div class="kw-item" style="border-color:var(--teal)">
+        <div class="kw-word" style="color:#5EEAD4">Ore</div>
+        <div class="kw-def">A rock with metal hidden inside</div>
+      </div>
+      <div class="kw-item" style="border-color:var(--purple)">
+        <div class="kw-word" style="color:#C4B5FD">Fossil</div>
+        <div class="kw-def">Ancient remains or traces turned to stone</div>
+      </div>
+      <div class="kw-item" style="border-color:var(--coral)">
+        <div class="kw-word" style="color:#FCA5A5">Finite</div>
+        <div class="kw-def">Has a limit — will eventually run out</div>
+      </div>
+      <div class="kw-item" style="border-color:var(--amber)">
+        <div class="kw-word" style="color:var(--amber-lt)">Fossilisation</div>
+        <div class="kw-def">The process of turning into a fossil</div>
+      </div>
+      <div class="kw-item" style="border-color:var(--teal)">
+        <div class="kw-word" style="color:#5EEAD4">Petrologist</div>
+        <div class="kw-def">A scientist who studies rocks</div>
+      </div>
+      <div class="kw-item" style="border-color:var(--purple)">
+        <div class="kw-word" style="color:#C4B5FD">Palaeontologist</div>
+        <div class="kw-def">A scientist who studies fossils</div>
+      </div>
+      <div class="kw-item" style="border-color:var(--coral)">
+        <div class="kw-word" style="color:#FCA5A5">Sediment</div>
+        <div class="kw-def">Tiny bits of sand &amp; mud that settle in layers</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SLIDE 10 — QUIZ INTRO ═════════════════════════════════════ -->
+<div class="slide" id="s10">
+  <div class="quiz-intro">
+    <div class="qi-stars">⭐🌟⭐</div>
+    <h2>Quiz Time!</h2>
+    <p class="qi-sub">Let's see what you have learned!</p>
+    <div class="qi-box">
+      📖 <strong>11 questions</strong> across all topics<br>
+      🎯 Read the question and pick the best answer<br>
+      💡 You'll see an explanation after each answer<br>
+      🏆 Good luck, Explorer!
+    </div>
+  </div>
+</div>
+
+<!-- ══ QUIZ SLIDES 11–21 will be generated by JS ════════════════ -->
+
+</div><!-- /deck -->
+
+<div class="dot-row" id="dots"></div>
+
+<script>
+const QUIZ = [
+  { q:"What do we call a rock that has metal hidden inside it?", opts:["A fossil","An ore","A sediment","A mineral"], ans:1, tip:"Metals like gold, iron and aluminium are found inside special rocks called ORES.", icon:"⛏️" },
+  { q:"Which of these is made from oil?", opts:["Iron nails","Plastic bottles","Gold rings","Copper wires"], ans:1, tip:"Oil is refined into plastic! Nails come from iron ore; rings from gold; wires from copper.", icon:"🛢️" },
+  { q:"How long does it take for oil and gas to form underground?", opts:["A few days","About 100 years","Millions of years","A few thousand years"], ans:2, tip:"Oil and gas form over MILLIONS of years from ancient sea creatures — they are finite resources!", icon:"⏳" },
+  { q:"What is a fossil?", opts:["A type of metal ore","Remains or traces of ancient life turned to stone","A layer of sand","A type of oil"], ans:1, tip:"Fossils are the preserved remains or traces of living things from millions of years ago.", icon:"🦕" },
+  { q:"A scientist who studies FOSSILS is called a...", opts:["Petrologist","Meteorologist","Palaeontologist","Biologist"], ans:2, tip:"Palaeontologists are Earth's detectives — they study fossil clues to learn about ancient life!", icon:"🔬" },
+  { q:"What is the FIRST step in making a fossil?", opts:["Minerals replace the bones","The remains are buried quickly","Water seeps through the rock","A scientist finds it"], ans:1, tip:"Step 1 is burial! The animal must be covered by sand or mud quickly before it rots away.", icon:"💨" },
+  { q:"True or False: Solar energy will eventually run out just like oil.", opts:["True — the sun uses fuel","False — the sun is renewable","True — it lasts 100 years","False — solar is the same as oil"], ans:1, tip:"False! Solar and wind energy are RENEWABLE — they keep going. Oil and gas are FINITE.", icon:"☀️" },
+  { q:"An insect gets trapped in sticky tree sap that hardens over millions of years. What is this?", opts:["A physical remain","An impression fossil","A resin (amber) fossil","A sediment fossil"], ans:2, tip:"Resin (amber) fossils form when insects get stuck in tree sap that hardens to amber.", icon:"🦟" },
+  { q:"How do scientists know what a dinosaur ATE?", opts:["By looking at its footprints","By studying its teeth","By measuring its bones","By reading its skin"], ans:1, tip:"Teeth fossils reveal diet: sharp teeth = meat eater; flat teeth = plant eater. Amazing!", icon:"🦷" },
+  { q:"What is the name for tiny bits of sand and mud that pile up in layers?", opts:["Magma","Ore","Sediment","Resin"], ans:2, tip:"Sediment is sand and mud that settles in layers — it buries and preserves fossils!", icon:"🌊" },
+  { q:"Which scientist studies ROCKS?", opts:["Palaeontologist","Petrologist","Archaeologist","Meteorologist"], ans:1, tip:"Petrologists study rocks and know how long oil, gas, and ores take to form.", icon:"🪨" },
+];
+
+const OPT_COLORS = [
+  { bg:"#DBEAFE", txt:"#1E3A8A", let:"#2563EB" },
+  { bg:"#DCFCE7", txt:"#14532D", let:"#16A34A" },
+  { bg:"#FEF3C7", txt:"#78350F", let:"#D97706" },
+  { bg:"#FCE7F3", txt:"#831843", let:"#DB2777" },
+];
+
+const LAYER_INFO = [
+  { title:"Sky — where we live", body:"The sky is where we breathe and grow! Plants, animals and humans all live on the surface.", bg:"#E6F1FB", tc:"#0C447C" },
+  { title:"🌱 Soil & sediment", body:"The top layer is called soil. Plants grow here. When animals and plants die here, they slowly sink down. Over millions of years, things buried here can become fossils deep below!", bg:"#FEF3C7", tc:"#78350F" },
+  { title:"⛏️ Rock & metal ores", body:"Metals like gold, iron and aluminium are locked inside boring-looking rocks called ores. They look totally ordinary! Miners dig tunnels to find them, then heat them up to get the shiny metal out.", bg:"#CCFBF1", tc:"#065F46" },
+  { title:"🦴 Fossils here!", body:"This is where fossils hide! Sedimentary rock is made from layers of sand and mud squished together for millions of years. Bones and shells buried here slowly turn to stone.", bg:"#EDE9FE", tc:"#4C1D95" },
+  { title:"🛢️ Oil & gas", body:"Oil and gas formed from tiny sea creatures that died millions of years ago. Trapped very deep underground, they slowly turned into oil and gas. Scientists drill down — like a giant straw — to pump it up!", bg:"#FEF3C7", tc:"#78350F" },
+  { title:"🔥 Molten rock (magma)", body:"Deep inside the Earth it is so incredibly hot that rock melts! This melted rock is called magma. When it bursts through volcanoes we call it lava. The extreme heat also helped create metal ores!", bg:"#FEE2DC", tc:"#7F1D1D" },
+];
+
+// Build quiz slides
+const deck = document.getElementById('deck');
+QUIZ.forEach((q, qi) => {
+  const sn = qi + 11;
+  const div = document.createElement('div');
+  div.className = 'slide';
+  div.id = 's' + sn;
+  div.innerHTML = `
+    <div class="q-wrap">
+      <div class="q-topbar">
+        <span class="q-num">Question ${qi+1} of ${QUIZ.length}</span>
+        <span class="q-badge">🎯 Quiz</span>
+      </div>
+      <div class="q-card">
+        <div class="q-text">${q.icon} ${q.q}</div>
+      </div>
+      <div class="q-options" id="qo${sn}">
+        ${q.opts.map((o,i) => {
+          const c = OPT_COLORS[i];
+          return `<div class="q-opt" style="background:${c.bg};color:${c.txt}" data-slide="${sn}" data-qi="${qi}" data-i="${i}" onclick="pickOpt(this)">
+            <div class="q-let" style="background:${c.let};color:#fff">${'ABCD'[i]}</div>
+            <span>${o}</span>
+          </div>`;
+        }).join('')}
+      </div>
+      <div class="q-tip" id="qt${sn}">💡 ${q.tip}</div>
+    </div>`;
+  deck.appendChild(div);
+});
+
+// Well done slide
+const winDiv = document.createElement('div');
+winDiv.className = 'slide';
+winDiv.id = 's22';
+winDiv.innerHTML = `
+  <div class="win-slide">
+    <div class="win-trophy">🏆</div>
+    <h2>Well Done,<span>Explorer!</span></h2>
+    <p class="win-msg">You have completed Earth's Hidden Treasures! You now know all about natural resources, metals, oil &amp; gas, and fossils. The Earth is truly amazing!</p>
+    <div class="win-badges">
+      <div class="win-badge">🪨 Rock expert</div>
+      <div class="win-badge">⛏️ Metal miner</div>
+      <div class="win-badge">🛢️ Oil explorer</div>
+      <div class="win-badge">🦕 Fossil hunter</div>
+    </div>
+    <button class="nav-btn" onclick="goSlide(0)" style="margin-top:16px;background:var(--amber);color:var(--navy-dk);border-color:var(--amber)">Start Again 🔄</button>
+  </div>`;
+deck.appendChild(winDiv);
+
+const TOTAL = 22;
+let cur = 0;
+const answered = {}; // slide index -> chosen option index
+
+// Build dots
+const dotsEl = document.getElementById('dots');
+for (let i = 0; i < TOTAL; i++) {
+  const d = document.createElement('div');
+  d.className = 'dot' + (i >= 10 && i < 21 ? ' quiz-dot' : '');
+  d.onclick = () => goSlide(i);
+  dotsEl.appendChild(d);
+}
+
+function goSlide(idx) {
+  const slides = document.querySelectorAll('.slide');
+  slides[cur].classList.remove('active');
+  cur = idx;
+  slides[cur].classList.add('active');
+  updateChrome();
+}
+
+function move(dir) {
+  const next = cur + dir;
+  if (next < 0 || next >= TOTAL) return;
+  goSlide(next);
+}
+
+function updateChrome() {
+  document.getElementById('prog').style.width = ((cur + 1) / TOTAL * 100) + '%';
+  document.getElementById('ctr').textContent = (cur + 1) + ' / ' + TOTAL;
+  document.getElementById('prevBtn').disabled = cur === 0;
+  document.getElementById('nextBtn').disabled = cur === TOTAL - 1;
+  const dots = document.querySelectorAll('.dot');
+  dots.forEach((d, i) => d.classList.toggle('on', i === cur));
+}
+
+function pickOpt(el) {
+  const sn = +el.dataset.slide;
+  const qi = +el.dataset.qi;
+  const chosen = +el.dataset.i;
+  if (answered[sn] !== undefined) return;
+  answered[sn] = chosen;
+  const correct = QUIZ[qi].ans;
+  const opts = document.querySelectorAll(`#qo${sn} .q-opt`);
+  opts.forEach((o, i) => {
+    o.classList.add('chosen');
+    if (i === correct) o.classList.add('correct');
+    else if (i === chosen) o.classList.add('wrong');
+  });
+  document.getElementById('qt' + sn).classList.add('show');
+  // auto-advance after 1.8s
+  setTimeout(() => move(1), 1800);
+}
+
+function showLayer(idx) {
+  const d = LAYER_INFO[idx];
+  document.getElementById('layer-info').innerHTML = `
+    <div style="background:${d.bg};border-radius:14px;padding:20px;height:100%;min-height:200px">
+      <div style="font-family:'Fredoka One',cursive;font-size:17px;color:${d.tc};margin-bottom:10px">${d.title}</div>
+      <div style="font-size:14px;color:${d.tc};line-height:1.6;opacity:0.85">${d.body}</div>
+    </div>`;
+}
+
+// keyboard nav
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown') move(1);
+  if (e.key === 'ArrowLeft'  || e.key === 'ArrowUp')   move(-1);
+});
+
+updateChrome();
+</script>
+</body>
+</html>
